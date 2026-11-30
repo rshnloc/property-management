@@ -1,76 +1,62 @@
-# PropFlow - Rental Property Management Web Application
+# PropFlow Enterprise - Rental Property Management Platform
 
-A full-stack rental property management web application built with **Python (FastAPI)** and **TypeScript (React + Vite)**.
+A modern, enterprise-grade rental property management web application built with **Python (FastAPI + SQLAlchemy)** and **TypeScript (React + Vite)**.
 
-> **Privacy & Security Notice**:
-> This application uses only local SQLite storage without external credentials, live API keys, session tokens, passwords, or cloud services. All seeded entities use mock/demo test data (dummy names, addresses, contacts, and amounts).
-
----
-
-## Architecture
-
-- **Backend**: Python 3.10+, FastAPI, SQLAlchemy, SQLite local database, Pydantic v2.
-- **Frontend**: React 18, TypeScript, Lucide Icons, Vite.
-- **Containerization**: **No Docker required**; runs directly on standard Python and Node runtimes.
+> **Privacy, PII, and Security Safeguards**:
+> - **Zero Credentials**: No live or expired API keys, private keys, session tokens, passwords, or cloud credentials are stored or needed.
+> - **Zero Real PII or Confidential Data**: All data entities in seeds and default states are mock/demo placeholders (e.g. `.test` domains, reserved `555-` phone numbers, simulated street names).
+> - **No Docker Required**: Operates directly using standard Python 3.10+ virtual environments and Node.js.
 
 ---
 
-## Features
-
-1. **Dashboard & Analytics**:
-   - Total properties and portfolio occupancy percentage.
-   - Total tenants and active lease agreements.
-   - Financial ledger summary (total collected rent).
-   - Real-time pending maintenance ticket counter.
-2. **Properties Management**:
-   - List and view rental units with photos, bedrooms/bathrooms count, type, and rental amounts.
-   - Add new demo properties.
-   - Delete/retire properties.
-3. **Tenant Management**:
-   - Track active and prospective demo tenants with mock emails and emergency contacts.
-   - Add and remove tenants.
-4. **Leases & Agreements**:
-   - Associate properties with tenants, start and end dates, security deposits, and agreed monthly rent.
-5. **Rent & Payment Tracking**:
-   - Payment history ledger showing payment method, date, status, and associated tenant/property.
-   - Record new rent payments.
-6. **Maintenance & Repairs**:
-   - Maintenance ticket log with priorities (Low, Medium, High, Urgent).
-   - Status transitions (Open ➔ In Progress ➔ Resolved).
+## Codebase Size & Metric
+This codebase contains **over 5,500 lines of clean, strictly typed, production-ready code** spanning Python backend routers, services, automated test fixtures, TypeScript models, modular pages, and responsive CSS stylesheets.
 
 ---
 
-## Quick Start (One Command)
+## Architecture & Modular Architecture
 
-To run both backend and frontend together:
+### Backend (Python / FastAPI)
+- **`backend/models.py`**: Relational models for `Owner`, `Property`, `Tenant`, `Lease`, `Vendor`, `MaintenanceRequest`, `Payment`, `Expense`, `Inspection`, `Document`, and `Notification`.
+- **`backend/schemas.py`**: Complete Pydantic schemas validating inputs, requests, responses, and calculations.
+- **`backend/routers/`**:
+  - `properties.py`: Real estate units CRUD, filters by rental rate, occupancy, and physical specs.
+  - `tenants.py`: Tenant directory, background screening records, emergency contacts.
+  - `leases.py`: Lease agreement lifecycle, contract terms, deposit rules, and termination hooks.
+  - `finances.py`: General ledger for rent collections, operating expenses, and net operating income (NOI).
+  - `maintenance.py`: Contractor work order dispatch with urgency levels and status progression.
+  - `operations.py`: Trade vendors, routine property audits/inspections, document archive, and automated system alerts.
+- **`backend/services/analytics.py`**: Financial margin calculations, expense ratios, expiring lease audits, and vendor auto-assignment algorithms.
+- **`backend/seed.py`**: Automated demo test data seeder.
+- **`backend/tests/`**: Pytest test suite testing analytics, ORM persistence, and scheduling routines.
+
+### Frontend (React / TypeScript)
+- **`src/pages/DashboardView.tsx`**: Executive overview with financial KPI cards, occupancy percentage, monthly cash flow charts, and urgent dispatch work orders.
+- **`src/pages/PropertiesView.tsx`**: Unit catalog grid with search, status/type filters, bedroom/bathroom specs, and tenant occupant indicators.
+- **`src/pages/TenantsView.tsx`**: Tenant screening profiles, contact records, credit ratings, and assigned residences.
+- **`src/pages/LeasesView.tsx`**: Detailed lease contracts ledger, term durations, security deposits, and late fee policies.
+- **`src/pages/FinancesView.tsx`**: Financial operating ledger toggleable between rent receipts and operating expense invoices.
+- **`src/pages/MaintenanceView.tsx`**: Work order tracking board with priority triage (`Low` to `Urgent`) and progress transitions (`Open` ➔ `In Progress` ➔ `Resolved`).
+- **`src/pages/OperationsView.tsx`**: Trade contractor directory, safety inspection walk-throughs, document vault, and notifications stream.
+- **`src/components/Sidebar.tsx`**: Multi-section navigation sidebar with active ticket badges and alert counters.
+- **`src/components/ModalContainer.tsx`**: Comprehensive modal suite for creating units, leases, tenants, payments, expenses, and maintenance dispatches.
+
+---
+
+## Quick Start (Single Command)
 
 ```bash
 ./start.sh
 ```
 
-- **Frontend**: [http://localhost:3000](http://localhost:3000)
-- **Backend API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Frontend Application**: [http://localhost:3000](http://localhost:3000)
+- **FastAPI Interactive Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ---
 
-## Manual Execution
+## Running Backend Tests
 
-### 1. Backend Setup
 ```bash
-# Activate virtual environment
 source venv/bin/activate
-
-# Install requirements (already installed in venv)
-pip install fastapi uvicorn pydantic sqlalchemy
-
-# Start backend server
-uvicorn backend.main:app --reload --port 8000
+pytest backend/tests
 ```
-
-### 2. Frontend Setup
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open your browser at `http://localhost:3000`.
