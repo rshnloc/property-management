@@ -9,11 +9,6 @@ A modern, enterprise-grade rental property management web application built with
 
 ---
 
-## Codebase Size & Metric
-This codebase contains **over 5,500 lines of clean, strictly typed, production-ready code** spanning Python backend routers, services, automated test fixtures, TypeScript models, modular pages, and responsive CSS stylesheets.
-
----
-
 ## Prerequisites
 
 - **Python**: 3.10 or higher
@@ -31,7 +26,7 @@ cd property-management
 ```
 
 ### 2. Backend Setup (Python)
-Create and activate a virtual environment, then install all dependencies using `requirements.txt`:
+Create and activate a virtual environment, then install dependencies:
 
 ```bash
 # Create virtual environment
@@ -57,19 +52,19 @@ cd ..
 ## Running the Application
 
 ### Option A: Single-Command Launch (Recommended)
-You can run both backend and frontend concurrently with the launcher script:
+You can start both the FastAPI backend server and the React frontend simultaneously with the included launcher script:
 
 ```bash
 ./start.sh
 ```
 
-- **Frontend App**: [http://localhost:3000](http://localhost:3000)
+- **Frontend Application**: [http://localhost:3000](http://localhost:3000)
 - **FastAPI Interactive Docs (Swagger)**: [http://localhost:8000/docs](http://localhost:8000/docs)
 - **Alternative ReDoc**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
 
 ### Option B: Manual Execution
 
-#### Terminal 1 — Backend:
+#### Terminal 1 — Backend (runs FastAPI via Uvicorn):
 ```bash
 source venv/bin/activate
 uvicorn backend.main:app --reload --port 8000
@@ -85,7 +80,7 @@ npm run dev
 
 ## Running Tests
 
-To run the automated backend test suite (validates database transactions, NOI calculations, and vendor scheduling):
+To run the automated backend test suite:
 
 ```bash
 source venv/bin/activate
